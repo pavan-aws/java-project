@@ -14,5 +14,13 @@ pipeline {
                 sh 'mvn clean package'
             }
         }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                scp target/*.jar ubuntu@APP-EC2-IP:/home/ubuntu/
+                '''
+            }
+        }
     }
 }
